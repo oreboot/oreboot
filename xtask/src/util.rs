@@ -215,10 +215,11 @@ fn find_binutils_prefix(arch: &str) -> Option<String> {
         let mut cmd = Command::new(format!("{prefix}objcopy"));
         cmd.arg("--version");
         cmd.stdout(Stdio::null());
-        let status = cmd.status().unwrap();
-        if status.success() {
-            trace!("found binutils with prefix '{prefix}'");
-            return Some(prefix);
+        if let Ok(status) = cmd.status() {
+            if status.success() {
+                trace!("found binutils with prefix '{prefix}'");
+                return Some(prefix);
+            }
         }
     }
     None
