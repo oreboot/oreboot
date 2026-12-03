@@ -11,3 +11,4 @@ nb = "1"
 
 layoutflash = { path = "../../../../lib/layoutflash" }
 log = { path = "../../../../lib/log" }
+tpm = { path = "../../../../lib/tpm" }
