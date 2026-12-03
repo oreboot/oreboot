@@ -1,0 +1,8 @@
+[package]
+name = "tpm"
+version = "0.1.0"
+authors = ["Oreboot Authors"]
+edition = "2021"
+
+[dependencies]
+sha2 = { version = "0.10", default-features = false }
