@@ -1,0 +1,36 @@
+// SPDX-License-Identifier: GPL-2.0-only
+
+/dts-v1/;
+
+/ {
+    #address-cells = <1>;
+    #size-cells = <1>;
+
+    platform-info {
+        soc-name = "AArch64 virt";
+        vendor = "QEMU";
+        vendor-url = "https://www.qemu.org/docs/master/system/arm/virt.html";
+    };
+
+    flash-info {
+        compatible = "ore-flashinfo";
+        size = <0x400000>;
+        areas {
+            area@0 {
+                compatible = "ore-stage";
+                size = <0x38000>;
+                stage = "bt0";
+            };
+            area@1 {
+                compatible = "ore-manifest";
+                size = <0x8000>;
+                file = "platform.dtb";
+            };
+            area@2 {
+                compatible = "ore-stage";
+                size = <0x3c0000>;
+                stage = "payload";
+            };
+        };
+    };
+};

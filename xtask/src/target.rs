@@ -47,6 +47,7 @@ pub(crate) fn parse_target(
             ("sunxi", "nezha") => Vendor::Sunxi(sunxi::Board::Nezha),
             ("starfive", "visionfive1") => Vendor::StarFive(starfive::Board::VisionFive1),
             ("starfive", "visionfive2") => Vendor::StarFive(starfive::Board::VisionFive2),
+            ("emulation", "qemu-aarch64") => Vendor::Emulation(qemu::Board::AArch64),
             ("emulation", "qemu-riscv") => Vendor::Emulation(qemu::Board::RiscV),
             _ => return None,
         };
@@ -142,4 +143,27 @@ fn parse_target_str(cur_path: &Path, param_mainboard: Option<&str>) -> Option<(S
         ));
     }
     None
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn parse_qemu_aarch64_target() {
+        let root = project_root();
+        let target = parse_target(root, Some("emulation/qemu-aarch64"), None)
+            .expect("emulation/qemu-aarch64 should resolve");
+        assert_eq!(target.directory, PathBuf::from("emulation/qemu-aarch64"));
+        assert!(matches!(
+            target.vendor_board,
+            Vendor::Emulation(qemu::Board::AArch64)
+        ));
+    }
+
+    #[test]
+    fn reject_unknown_target() {
+        let root = project_root();
+        assert!(parse_target(root, Some("emulation/nonexistent"), None).is_none());
+    }
 }

@@ -425,6 +425,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "emulation-qemu-aarch64-bt0"
+version = "0.1.0"
+dependencies = [
+ "embedded-hal-nb",
+ "fdt",
+ "layoutflash",
+ "log 0.1.0",
+ "nb 1.1.0",
+]
+
+[[package]]
 name = "emulation-qemu-riscv-main"
 version = "0.1.0"
 dependencies = [
