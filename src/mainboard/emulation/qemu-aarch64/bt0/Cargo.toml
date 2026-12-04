@@ -1,0 +1,14 @@
+[package]
+name = "emulation-qemu-aarch64-bt0"
+version = "0.1.0"
+authors = ["Oreboot Authors"]
+edition = "2021"
+
+[dependencies]
+embedded-hal-nb = { workspace = true }
+fdt = { version = "0.1.5", default-features = false }
+nb = "1"
+
+layoutflash = { path = "../../../../lib/layoutflash" }
+log = { path = "../../../../lib/log" }
+tpm = { path = "../../../../lib/tpm" }
